@@ -1,0 +1,139 @@
+<html>
+    <head>
+        <script type="text/javascript" src="https://livejs.com/live.js"></script>
+        <script src="./dist/index.js" type="module"></script>
+        <link href="./styles/output.css?id=1234" rel="stylesheet">
+        <style>
+            :root {
+              --bleeding: 0.5cm;
+              --margin: 1cm;
+            }
+
+            @page {
+              size: A4;
+              margin: 0;
+            }
+
+            * {
+              box-sizing: border-box;
+            }
+
+            body {
+              margin: 0 auto;
+              padding: 0;
+              background: rgb(204, 204, 204);
+              display: flex;
+              flex-direction: column;
+            }
+
+            .page {
+              display: inline-block;
+              position: relative;
+              height: 297mm;
+              width: 210mm;
+              font-size: 11pt;
+              margin: 2em auto;
+              padding: calc(var(--bleeding) + var(--margin));
+              box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+              background: white;
+            }
+
+            @media screen {
+              .page::after {
+                position: absolute;
+                content: '';
+                top: 0;
+                left: 0;
+                width: calc(100% - var(--bleeding) * 2);
+                height: calc(100% - var(--bleeding) * 2);
+                margin: var(--bleeding);
+                outline: thin dashed black;
+                pointer-events: none;
+                z-index: 9999;
+              }
+            }
+
+            @media print {
+              .page {
+                margin: 0;
+                overflow: hidden;
+              }
+            }
+
+            body {
+              -webkit-print-color-adjust:exact;
+            }
+
+            .img-size {
+                width: 30%;
+            }
+
+            .band {
+                position: absolute;
+                height: 100%;
+                width: 200px;
+                background: #005f78;
+                z-index: 0;
+                top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page relative">
+
+            <div class="band"></div>
+
+            <div class="flex flex-col gap-[30px]">
+
+                <div class="flex flex-row relative z-1 gap-[30px]">
+                    <my-photo></my-photo>
+                    <my-intro></my-intro>
+                </div>
+
+                <div class="flex flex-row w-full relative z-1 gap-[30px]">
+                    <my-skills class="w-full bg-white shadow-xl/30 max-w-fit px-[10px] pb-[10px]"></my-skills>
+                    <my-experiences class="w-full"></my-experiences>
+                </div>
+
+                <div class="flex flex-row w-full relative z-1 gap-[50px]">
+                    <my-info class="mt-auto"></my-info>
+                    <my-education-and-interests></my-education-and-interests>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", (event) => {
+                function* walk(node) {
+                  yield node;
+                
+                  // Traverse shadow DOM if present
+                  if (node.shadowRoot) {
+                    yield* walk(node.shadowRoot);
+                  }
+                
+                  for (const child of node.childNodes) {
+                    yield* walk(child);
+                  }
+                }
+                
+                for (const node of walk(document)) {
+                  // Only check element nodes
+                  if (node.nodeType === Node.ELEMENT_NODE) {
+                    for (const child of node.childNodes) {
+                      // Only check direct text nodes
+                      if (
+                        child.nodeType === Node.TEXT_NODE &&
+                        child.textContent.includes('█')
+                      ) {
+                        node.style.fontFamily = "monospace";
+                        node.style.fontFeatureSettings = "kern";
+                        node.style.letterSpacing = "-0.05em";
+                        break; // stop once found
+                      }
+                    }
+                  }
+                }
+            });
+        </script>
+    </body>
+</html>

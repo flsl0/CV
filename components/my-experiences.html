@@ -1,0 +1,32 @@
+<template>
+    <div class="flex flex-col w-full">
+        <div class="font-bold border-b-3 border-solid border-b-cyan-800">Expériences professionnelles</div>
+
+        <div class="mt-[20px]">
+            <div><span class="text-cyan-800 font-bold">2021-2026</span> (Avril-Aujourd'hui)</div>
+            <div class="font-bold">{{ experiences_1_title }}</div>
+            <div>{{ experiences_1_company }} <span class="italic">{{ experiences_1_location }}</span></div>
+
+            <ul class="list-disc list-inside list-outside ml-[25px] text-[9pt]">
+                <li>{{ experiences_1_description_1 }}</li>
+                <li>{{ experiences_1_description_2 }}</li>
+                <li>{{ experiences_1_description_3 }}</li>
+                <li>{{ experiences_1_description_4 }}</li>
+            </ul>
+        </div>
+
+        <div class="mt-[20px]">
+            <div><span class="text-cyan-800 font-bold">2017-2020</span> (Septembre-Octobre)</div>
+            <div class="font-bold">{{ experiences_2_title }}</div>
+            <div>{{ experiences_2_company }} <span class="italic">{{ experiences_2_location }}</span></div>
+
+            <ul class="list-disc list-inside list-outside ml-[25px] text-[9pt]">
+                <li>{{ experiences_2_description_1 }}</li>
+                <li>{{ experiences_2_description_2 }}</li>
+                <li>{{ experiences_2_description_3 }}</li>
+            </ul>
+        </div>
+    </div>
+</template>
+
+<style> @import url('/styles/output.css'); </style>

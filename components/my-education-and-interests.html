@@ -1,0 +1,36 @@
+<template>
+
+    <div class="font-bold border-b-3 border-solid border-b-cyan-800 mb-[20px]">Formation et centres d’intérêts</div>
+
+    <div class="flex flex-row gap-[20px]">
+        <div class="text-cyan-800 font-bold">{{ engineering_date }}</div>
+        <div>
+            <div> {{ engineering_title }} </div>
+            <div> {{ engineering_location }} </div>
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-[20px]">
+        <div class="text-cyan-800 font-bold">{{ university_date }}</div>
+        <div>
+            <div> {{ university_title }} </div>
+            <div> {{ university_location }} </div>
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-[20px]">
+        <div class="text-cyan-800 font-bold">{{ highschool_date }}</div>
+        <div>
+            <div> {{ highschool_title }} </div>
+            <div> {{ highschool_location }} </div>
+        </div>
+    </div>
+
+    <div class="mt-[10px]">
+        <div> <span class="font-bold">Langue</span> {{ language }} </div>
+        <div> <span class="font-bold">Loisirs</span> {{ entertainment }} </div>
+        <div> <span class="font-bold">Divers</span> {{ misc }} </div>
+    </div>
+</template>
+
+<style> @import url('/styles/output.css'); </style>
